@@ -1,0 +1,1059 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Birthday Surprise 💜</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #7561A8;
+    --secondary: #A995D5;
+    --dark: #302344;
+    --gold: #D6B875;
+    --light: #F7F3FF;
+    --white: #FFFFFF;
+    --muted: #786D88;
+    --shadow: 0 15px 45px rgba(48,35,68,.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg,#F7F3FF,#EAE1F8,#FFF9EF);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+h1,h2,h3 {
+    font-family: 'Playfair Display',serif;
+}
+
+.background-decoration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.background-decoration span {
+    position: absolute;
+    color: rgba(117,97,168,.13);
+    animation: float 8s ease-in-out infinite;
+}
+
+.background-decoration span:nth-child(1) {
+    top: 10%; left: 8%; font-size: 35px;
+}
+.background-decoration span:nth-child(2) {
+    top: 65%; right: 10%; font-size: 45px; animation-delay: 2s;
+}
+.background-decoration span:nth-child(3) {
+    top: 35%; right: 20%; font-size: 25px; animation-delay: 4s;
+}
+.background-decoration span:nth-child(4) {
+    bottom: 10%; left: 15%; font-size: 30px; animation-delay: 1s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-22px) rotate(12deg); }
+}
+
+header {
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--primary);
+    font-family: 'Playfair Display',serif;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.music-btn {
+    background: white;
+    color: var(--primary);
+    border: 1px solid #e4d9f5;
+    padding: 10px 17px;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(48,35,68,.06);
+    transition: .3s;
+}
+
+.music-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+main {
+    width: 100%;
+    padding: 20px 18px 70px;
+}
+
+.screen {
+    display: none;
+    max-width: 950px;
+    margin: 20px auto;
+    text-align: center;
+    animation: appear .65s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.heading {
+    font-size: clamp(34px,6vw,55px);
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.heading span {
+    color: var(--primary);
+}
+
+.description {
+    max-width: 570px;
+    margin: 0 auto 28px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.primary-btn {
+    border: none;
+    color: white;
+    background: linear-gradient(135deg,var(--primary),#9A83C8);
+    padding: 15px 30px;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(117,97,168,.25);
+    transition: all .35s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(85,61,130,.3);
+}
+
+.secondary-btn {
+    background: white;
+    border: 1px solid #ded2f0;
+    color: var(--primary);
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.secondary-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.splash-photo {
+    position: relative;
+    width: min(100%,540px);
+    height: 310px;
+    margin: 28px auto;
+    overflow: hidden;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+}
+
+.splash-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s;
+}
+
+.splash-photo:hover img {
+    transform: scale(1.08);
+}
+
+.photo-caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 50px 20px 22px;
+    color: white;
+    background: linear-gradient(transparent,rgba(35,20,55,.8));
+    text-align: left;
+}
+
+.photo-caption h2 {
+    font-size: 28px;
+}
+
+.photo-caption p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Name input */
+
+.name-input {
+    width: min(100%,350px);
+    padding: 15px 20px;
+    border: 1px solid #ded2f0;
+    background: rgba(255,255,255,.8);
+    border-radius: 30px;
+    outline: none;
+    text-align: center;
+    font-size: 16px;
+    color: var(--dark);
+    margin-bottom: 20px;
+}
+
+.name-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(117,97,168,.1);
+}
+
+/* Options */
+
+.option-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 18px;
+    margin: 35px auto;
+    max-width: 850px;
+}
+
+.option-card {
+    position: relative;
+    background: rgba(255,255,255,.85);
+    border: 1px solid #e9e0f5;
+    border-radius: 22px;
+    padding: 27px 18px;
+    min-height: 165px;
+    box-shadow: 0 8px 25px rgba(48,35,68,.06);
+    transition: all .35s ease;
+    cursor: pointer;
+}
+
+.option-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--gold);
+    box-shadow: 0 17px 35px rgba(85,61,130,.15);
+}
+
+.option-card.selected {
+    border: 2px solid var(--primary);
+    background: #F1EBFC;
+    transform: translateY(-5px);
+}
+
+.option-icon {
+    font-size: 37px;
+    display: block;
+    margin-bottom: 13px;
+    transition: .35s;
+}
+
+.option-card:hover .option-icon {
+    transform: scale(1.2) rotate(-8deg);
+}
+
+.option-card h3 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.option-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.selection-hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: -10px;
+}
+
+/* Progress */
+
+.progress {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin: 5px auto 28px;
+}
+
+.progress span {
+    width: 28px;
+    height: 6px;
+    background: #ddd3ec;
+    border-radius: 20px;
+}
+
+.progress span.done {
+    background: var(--primary);
+}
+
+/* Gallery */
+
+.birthday-gallery {
+    margin: 45px auto 10px;
+    max-width: 950px;
+}
+
+.birthday-gallery h2 {
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+
+.gallery-card {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    transition: .4s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-9px) rotate(-1deg);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.12);
+}
+
+.gallery-card span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 10px 17px;
+    color: white;
+    font-weight: 600;
+    background: linear-gradient(transparent,rgba(35,20,55,.8));
+}
+
+/* Surprise content */
+
+.surprise-box {
+    background: rgba(255,255,255,.85);
+    border: 1px solid #e9e0f5;
+    border-radius: 25px;
+    padding: 35px 25px;
+    max-width: 650px;
+    margin: 30px auto;
+    box-shadow: var(--shadow);
+    animation: appear .5s ease;
+}
+
+.surprise-box .big-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.surprise-box h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.surprise-box p {
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.letter {
+    background: #FFFCF4;
+    border: 1px solid #EADCB9;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: left;
+    color: #55465F;
+    line-height: 1.9;
+    margin-top: 20px;
+}
+
+.letter h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+/* Cake */
+
+.cake {
+    font-size: 95px;
+    display: block;
+    margin: 10px;
+    animation: cakeFloat 2s infinite ease-in-out;
+    cursor: pointer;
+}
+
+@keyframes cakeFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.cake-message {
+    color: var(--primary);
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Final */
+
+.final-card {
+    max-width: 720px;
+    margin: 30px auto;
+    padding: 45px 25px;
+    background: rgba(255,255,255,.9);
+    border: 1px solid #e9e0f5;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.final-card h1 {
+    font-size: clamp(35px,6vw,55px);
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.final-card p {
+    line-height: 2;
+    color: var(--muted);
+    margin: 12px 0;
+}
+
+.final-emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.footer {
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 100;
+    pointer-events: none;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    z-index: 90;
+    pointer-events: none;
+    animation: heartRise 5s linear forwards;
+}
+
+@keyframes heartRise {
+    to {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+.action-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+@media(max-width:600px) {
+    header { padding: 18px 5%; }
+    .logo { font-size: 18px; }
+    .splash-photo { height: 240px; }
+    .option-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .option-card { padding: 22px 10px; min-height: 150px; }
+    .option-card h3 { font-size: 16px; }
+    .gallery-card { height: 220px; }
+    .surprise-box { padding: 28px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-decoration">
+    <span>✦</span>
+    <span>♡</span>
+    <span>✧</span>
+    <span>♡</span>
+</div>
+
+<header>
+    <div class="logo">✦ A Special Day</div>
+    <button class="music-btn" id="musicButton" onclick="toggleMusic()">♫ Play Music</button>
+</header>
+
+<main>
+
+<!-- SCREEN 1: WELCOME -->
+
+<section class="screen active" id="screen1">
+    <p class="eyebrow">A LITTLE SURPRISE FOR SOMEONE SPECIAL</p>
+
+    <h1 class="heading">Today is all about <span>YOU!</span> ✨</h1>
+
+    <p class="description">
+        Someone has prepared a little birthday surprise for you.
+        A journey full of beautiful moments, sweet wishes and happiness.
+    </p>
+
+    <div class="splash-photo">
+        <img
+            src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85"
+            alt="Beautiful birthday celebration"
+        >
+        <div class="photo-caption">
+            <h2>Let's Make a Wish!</h2>
+            <p>A beautiful day deserves a beautiful celebration 💜</p>
+        </div>
+    </div>
+
+    <p class="description">First, tell me your beautiful name...</p>
+
+    <input type="text" id="girlName" class="name-input" placeholder="Enter your name here...">
+
+    <br>
+    <button class="primary-btn" onclick="startJourney()">Open Your Surprise 💜</button>
+
+    <div class="footer">Made with love, just for you ✨</div>
+</section>
+
+
+<!-- SCREEN 2: CHOOSE VIBE -->
+
+<section class="screen" id="screen2">
+    <div class="progress">
+        <span class="done"></span><span></span><span></span><span></span>
+    </div>
+
+    <p class="eyebrow">STEP 01 — YOUR SPECIAL DAY</p>
+    <h1 class="heading">How should your birthday <span>feel?</span></h1>
+    <p class="description">Choose the vibe that matches your beautiful personality.</p>
+
+    <div class="option-grid">
+        <div class="option-card" onclick="selectOption(this,'vibe','Elegant')">
+            <span class="option-icon">👑</span>
+            <h3>Elegant</h3>
+            <p>Classy, graceful and beautiful.</p>
+        </div>
+
+        <div class="option-card" onclick="selectOption(this,'vibe','Dreamy')">
+            <span class="option-icon">🌙</span>
+            <h3>Dreamy</h3>
+            <p>Magical moments and soft wishes.</p>
+        </div>
+
+        <div class="option-card" onclick="selectOption(this,'vibe','Fun & Crazy')">
+            <span class="option-icon">🎉</span>
+            <h3>Fun & Crazy</h3>
+            <p>Laughter, excitement and adventure.</p>
+        </div>
+
+        <div class="option-card" onclick="selectOption(this,'vibe','Cute & Sweet')">
+            <span class="option-icon">🧸</span>
+            <h3>Cute & Sweet</h3>
+            <p>Little things and lots of love.</p>
+        </div>
+    </div>
+
+    <p class="selection-hint">Select one option to continue.</p>
+    <div class="action-row">
+        <button class="primary-btn" onclick="goNext('vibe','screen3')">Continue →</button>
+    </div>
+</section>
+
+
+<!-- SCREEN 3: CHOOSE SURPRISE -->
+
+<section class="screen" id="screen3">
+    <div class="progress">
+        <span class="done"></span><span class="done"></span><span></span><span></span>
+    </div>
+
+    <p class="eyebrow">STEP 02 — A LITTLE MAGIC</p>
+    <h1 class="heading">Choose your <span>surprise!</span> 🎁</h1>
+    <p class="description">Every option has something special waiting for you.</p>
+
+    <div class="option-grid">
+        <div class="option-card" onclick="selectOption(this,'surprise','Secret Letter')">
+            <span class="option-icon">💌</span>
+            <h3>Secret Letter</h3>
+            <p>A little message from the heart.</p>
+        </div>
+
+        <div class="option-card" onclick="selectOption(this,'surprise','Flowers')">
+            <span class="option-icon">💐</span>
+            <h3>Flowers</h3>
+            <p>Beautiful flowers for a beautiful soul.</p>
+        </div>
+
+        <div class="option-card" onclick="selectOption(this,'surprise','Birthday Cake')">
+            <span class="option-icon">🎂</span>
+            <h3>Birthday Cake</h3>
+            <p>Make a wish and blow the candles!</p>
+        </div>
+
+        <div class="option-card" onclick="selectOption(this,'surprise','Mystery Gift')">
+            <span class="option-icon">🎀</span>
+            <h3>Mystery Gift</h3>
+            <p>A surprise you didn't expect.</p>
+        </div>
+    </div>
+
+    <p class="selection-hint">Select one surprise to unlock it.</p>
+    <div class="action-row">
+        <button class="secondary-btn" onclick="showScreen('screen2')">← Back</button>
+        <button class="primary-btn" onclick="goNext('surprise','screen4')">Unlock Surprise →</button>
+    </div>
+</section>
+
+
+<!-- SCREEN 4: SHOW SURPRISE -->
+
+<section class="screen" id="screen4">
+    <div class="progress">
+        <span class="done"></span><span class="done"></span><span class="done"></span><span></span>
+    </div>
+
+    <p class="eyebrow">YOUR SURPRISE IS HERE</p>
+    <h1 class="heading">Something special <span>for you!</span></h1>
+
+    <div id="surpriseContent"></div>
+
+    <div class="action-row">
+        <button class="secondary-btn" onclick="showScreen('screen3')">← Choose Again</button>
+        <button class="primary-btn" onclick="showScreen('screen5')">Next Surprise →</button>
+    </div>
+</section>
+
+
+<!-- SCREEN 5: WISH CHOICE -->
+
+<section class="screen" id="screen5">
+    <div class="progress">
+        <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span>
+    </div>
+
+    <p class="eyebrow">STEP 03 — YOUR BIRTHDAY WISH</p>
+    <h1 class="heading">What do you wish for <span>most?</span> 🌟</h1>
+    <p class="description">Choose something you want more of in your life.</p>
+
+    <div class="option-grid">
+        <div class="option-card" onclick="selectOption(this,'wish','Inner Peace')">
+            <span class="option-icon">🕊️</span>
+            <h3>Inner Peace</h3>
+            <p>A peaceful heart and a beautiful mind.</p>
+        </div>
+
+        <div class="option-card" onclick="selectOption(this,'wish','Adventures')">
+            <span class="option-icon">🌍</span>
+            <h3>Adventures</h3>
+            <p>New places and unforgettable memories.</p>
+        </div>
+
+        <div class="option-card" onclick="selectOption(this,'wish','Confidence')">
+            <span class="option-icon">🦋</span>
+            <h3>Confidence</h3>
+            <p>Believe in yourself and shine brightly.</p>
+        </div>
+
+        <div class="option-card" onclick="selectOption(this,'wish','Happiness')">
+            <span class="option-icon">☀️</span>
+            <h3>Happiness</h3>
+            <p>More smiles and endless reasons to laugh.</p>
+        </div>
+    </div>
+
+    <p class="selection-hint">Choose the wish closest to your heart.</p>
+
+    <div class="action-row">
+        <button class="secondary-btn" onclick="showScreen('screen4')">← Back</button>
+        <button class="primary-btn" onclick="finishBirthday()">Reveal My Birthday Wish ✨</button>
+    </div>
+</section>
+
+
+<!-- SCREEN 6: FINAL BIRTHDAY MESSAGE -->
+
+<section class="screen" id="screen6">
+    <div class="final-card">
+        <div class="final-emoji" id="finalEmoji">🎂</div>
+
+        <p class="eyebrow">TODAY IS YOUR DAY</p>
+        <h1 id="finalTitle">Happy Birthday!</h1>
+
+        <p id="finalMessage"></p>
+
+        <p id="wishMessage"></p>
+
+        <p>
+            May your smile never fade, your dreams keep growing,
+            and your heart always find reasons to be happy.
+        </p>
+
+        <h2 style="color:var(--primary);margin-top:25px;">
+            Stay Beautiful. Stay Amazing. 💜
+        </h2>
+
+        <div class="footer">With lots of love & warm wishes ✨</div>
+    </div>
+
+    <section class="birthday-gallery">
+        <p class="eyebrow">A LITTLE MAGIC FOR YOU</p>
+        <h2>Beautiful Birthday Moments</h2>
+
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85" alt="Birthday cake">
+                <span>Sweet celebrations 🎂</span>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85" alt="Birthday party">
+                <span>Unforgettable moments ✨</span>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85" alt="Beautiful flowers">
+                <span>Flowers for you 💐</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="action-row">
+        <button class="primary-btn" onclick="restart()">Celebrate Again ↻</button>
+    </div>
+</section>
+
+</main>
+
+
+<!-- OPTIONAL BACKGROUND MUSIC -->
+<audio id="birthdayMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+const state = {
+    name: "Beautiful Girl",
+    vibe: "",
+    surprise: "",
+    wish: ""
+};
+
+const music = document.getElementById("birthdayMusic");
+let musicPlaying = false;
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startJourney() {
+    const nameInput = document.getElementById("girlName").value.trim();
+
+    if (!nameInput) {
+        alert("Please enter your name first 💜");
+        return;
+    }
+
+    state.name = nameInput;
+    music.play().then(() => {
+        musicPlaying = true;
+        updateMusicButton();
+    }).catch(() => {
+        // Music can be started using the music button.
+    });
+
+    showScreen("screen2");
+}
+
+function selectOption(element, category, value) {
+    const parent = element.parentElement;
+
+    parent.querySelectorAll(".option-card").forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+    state[category] = value;
+}
+
+function goNext(category, nextScreen) {
+    if (!state[category]) {
+        alert("Please select an option first 💜");
+        return;
+    }
+
+    if (category === "surprise") {
+        showSurprise();
+    }
+
+    showScreen(nextScreen);
+}
+
+function showSurprise() {
+    const box = document.getElementById("surpriseContent");
+    let content = "";
+
+    if (state.surprise === "Secret Letter") {
+        content = `
+            <div class="surprise-box">
+                <div class="big-icon">💌</div>
+                <h2>A Little Letter For You</h2>
+                <div class="letter">
+                    <h3>Dear ${escapeHTML(state.name)},</h3>
+                    <p>
+                        Today is a reminder of how special you are.
+                        May this new chapter of your life bring beautiful
+                        opportunities, unforgettable memories and countless
+                        reasons to smile.
+                    </p>
+                    <p>
+                        Never stop believing in yourself. Keep shining,
+                        keep smiling and always remember that you deserve
+                        all the wonderful things life has to offer.
+                    </p>
+                    <p>With warm wishes and lots of love 💜</p>
+                </div>
+            </div>`;
+    }
+
+    else if (state.surprise === "Flowers") {
+        content = `
+            <div class="surprise-box">
+                <div class="big-icon">💐</div>
+                <h2>Flowers Just For You!</h2>
+                <p>
+                    Just like these flowers, may your life always bloom
+                    with happiness, beauty, kindness and love.
+                </p>
+                <div style="font-size:55px;margin-top:20px;">
+                    🌷 🌸 🌹 🌼 🌺
+                </div>
+            </div>`;
+    }
+
+    else if (state.surprise === "Birthday Cake") {
+        content = `
+            <div class="surprise-box">
+                <div class="big-icon">🎂</div>
+                <h2>Your Birthday Cake Is Ready!</h2>
+                <p>Close your eyes, make a beautiful wish and tap the cake!</p>
+                <span class="cake" id="cake" onclick="blowCake()">🎂</span>
+                <p class="cake-message" id="cakeMessage">Tap to blow the candles 🕯️</p>
+            </div>`;
+    }
+
+    else {
+        content = `
+            <div class="surprise-box">
+                <div class="big-icon">🎁</div>
+                <h2>Your Mystery Gift!</h2>
+                <p>A little gift filled with happiness and good wishes.</p>
+                <div style="font-size:65px;margin:20px;">🎀</div>
+                <p>
+                    Your gift is a year full of new opportunities,
+                    wonderful memories, success and endless smiles.
+                    You deserve it all!
+                </p>
+            </div>`;
+    }
+
+    box.innerHTML = content;
+}
+
+function blowCake() {
+    const message = document.getElementById("cakeMessage");
+    if (!message) return;
+
+    message.innerHTML = "Wish made! Happy Birthday! 🎉💜";
+    launchConfetti();
+}
+
+function finishBirthday() {
+    if (!state.wish) {
+        alert("Please choose your birthday wish first 💜");
+        return;
+    }
+
+    document.getElementById("finalTitle").textContent =
+        "Happy Birthday, " + state.name + "!";
+
+    document.getElementById("finalMessage").textContent =
+        "Dear " + state.name + ", may your special day be filled with love, laughter and beautiful surprises. You deserve a world full of happiness.";
+
+    const wishes = {
+        "Inner Peace": "May your heart always find peace, your mind stay calm and your life be filled with beautiful moments. 🕊️",
+        "Adventures": "May this year take you to wonderful places, introduce you to amazing people and give you memories worth keeping. 🌍",
+        "Confidence": "May you always believe in your abilities, recognize your worth and shine with confidence wherever life takes you. 🦋",
+        "Happiness": "May every day bring a reason to smile, every moment bring joy and every dream bring you closer to happiness. ☀️"
+    };
+
+    document.getElementById("wishMessage").textContent = wishes[state.wish];
+
+    const emojis = {
+        "Elegant": "👑",
+        "Dreamy": "🌙",
+        "Fun & Crazy": "🎉",
+        "Cute & Sweet": "🧸"
+    };
+
+    document.getElementById("finalEmoji").textContent =
+        emojis[state.vibe] || "🎂";
+
+    showScreen("screen6");
+    launchConfetti();
+    startHearts();
+}
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function launchConfetti() {
+    const symbols = ["✨","💜","🎉","🌸","⭐","🎊"];
+
+    for (let i = 0; i < 65; i++) {
+        const item = document.createElement("div");
+        item.className = "confetti";
+        item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.fontSize = (15 + Math.random() * 18) + "px";
+        item.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(item);
+        setTimeout(() => item.remove(), 6500);
+    }
+}
+
+function startHearts() {
+    for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "floating-heart";
+            heart.textContent = ["💜","♡","💖","✨"][Math.floor(Math.random()*4)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (18 + Math.random() * 20) + "px";
+
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5500);
+        }, i * 250);
+    }
+}
+
+function toggleMusic() {
+    if (musicPlaying) {
+        music.pause();
+        musicPlaying = false;
+    } else {
+        music.play().then(() => {
+            musicPlaying = true;
+            updateMusicButton();
+        }).catch(() => {
+            alert("Please add a music.mp3 file in the same folder as index.html.");
+        });
+    }
+
+    updateMusicButton();
+}
+
+function updateMusicButton() {
+    document.getElementById("musicButton").textContent =
+        musicPlaying ? "♫ Pause Music" : "♫ Play Music";
+}
+
+function restart() {
+    state.vibe = "";
+    state.surprise = "";
+    state.wish = "";
+
+    document.querySelectorAll(".option-card").forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    document.getElementById("girlName").value = "";
+    showScreen("screen1");
+}
+</script>
+
+</body>
+</html>
